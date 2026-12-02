@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worship Lyrics - Christian Song Book</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">Worship Lyrics</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search by song title or lyrics (English / Telugu)...">
+      <select id="languageFilter" class="filter-select" aria-label="Filter by language">
+        <option value="All">All Languages</option>
+        <option value="English">English</option>
+        <option value="Telugu">Telugu</option>
+      </select>
+    </div>
+    <div id="songList" class="song-list"></div>
+  </main>
+
+  <script>
+    let allSongs = [];
+
+    fetch('songs.json')
+      .then(res => res.json())
+      .then(data => {
+        allSongs = data;
+        displaySongs(allSongs);
+      })
+      .catch(() => {
+        document.getElementById('songList').innerHTML = '<p class="empty-msg">Unable to load songs. Make sure you run this site on a local server or GitHub Pages.</p>';
+      });
+
+    function displaySongs(songs) {
+      const list = document.getElementById('songList');
+      if (songs.length === 0) {
+        list.innerHTML = '<p class="empty-msg">No matching songs found.</p>';
+        return;
+      }
+      list.innerHTML = songs.map(song => `
+        <a href="song.html?id=${song.id}" class="song-item">
+          <span class="song-title">${song.title}</span>
+          <span class="badge">${song.language}</span>
+        </a>
+      `).join('');
+    }
+
+    function filterSongs() {
+      const term = document.getElementById('searchInput').value.toLowerCase();
+      const lang = document.getElementById('languageFilter').value;
+      const filtered = allSongs.filter(s => {
+        const matchesTerm = s.title.toLowerCase().includes(term) || s.lyrics.toLowerCase().includes(term);
+        const matchesLang = lang === 'All' || s.language === lang;
+        return matchesTerm && matchesLang;
+      });
+      displaySongs(filtered);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', filterSongs);
+    document.getElementById('languageFilter').addEventListener('change', filterSongs);
+  </script>
+</body>
+</html>

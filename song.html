@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Song Lyrics - Worship Lyrics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">Worship Lyrics</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <a href="index.html" class="btn">&larr; Back to Songs</a>
+      <div class="toolbar-actions">
+        <button type="button" class="btn" id="decreaseFont" title="Decrease font size">A-</button>
+        <button type="button" class="btn" id="increaseFont" title="Increase font size">A+</button>
+        <button type="button" class="btn" id="toggleDark">Dark Mode</button>
+      </div>
+    </div>
+
+    <article class="card">
+      <div class="card-header">
+        <h1 id="songTitle">Loading...</h1>
+        <span id="songLang" class="badge"></span>
+      </div>
+      <div id="songLyrics" class="lyrics-box"></div>
+    </article>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const songId = parseInt(params.get('id'), 10);
+    let fontSize = 1.25;
+
+    fetch('songs.json')
+      .then(res => res.json())
+      .then(songs => {
+        const song = songs.find(s => s.id === songId);
+        if (song) {
+          document.title = song.title + ' - Worship Lyrics';
+          document.getElementById('songTitle').textContent = song.title;
+          document.getElementById('songLang').textContent = song.language;
+          document.getElementById('songLyrics').textContent = song.lyrics;
+        } else {
+          document.getElementById('songTitle').textContent = 'Song not found';
+        }
+      });
+
+    document.getElementById('increaseFont').addEventListener('click', () => {
+      if (fontSize < 2.5) {
+        fontSize += 0.15;
+        document.getElementById('songLyrics').style.fontSize = fontSize + 'rem';
+      }
+    });
+
+    document.getElementById('decreaseFont').addEventListener('click', () => {
+      if (fontSize > 0.9) {
+        fontSize -= 0.15;
+        document.getElementById('songLyrics').style.fontSize = fontSize + 'rem';
+      }
+    });
+
+    document.getElementById('toggleDark').addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+    });
+  </script>
+</body>
+</html>

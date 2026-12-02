@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "Amazing Grace",
+    "language": "English",
+    "lyrics": "Amazing grace! How sweet the sound\nThat saved a wretch like me!\nI once was lost, but now am found;\nWas blind, but now I see.\n\n'Twas grace that taught my heart to fear,\nAnd grace my fears relieved;\nHow precious did that grace appear\nThe hour I first believed."
+  },
+  {
+    "id": 2,
+    "title": "స్తుతి పాడెద (Stuthi Paadeda)",
+    "language": "Telugu",
+    "lyrics": "స్తుతి పాడెద నే ప్రతిదినము\nనా యేసుని సన్నిధిలో\nఆరాధింతున్ ఆత్మతో సత్యముతో\nనా రక్షకుడైన యేసుని"
+  },
+  {
+    "id": 3,
+    "title": "How Great Thou Art",
+    "language": "English",
+    "lyrics": "O Lord my God, when I in awesome wonder\nConsider all the worlds Thy hands have made;\nI see the stars, I hear the rolling thunder,\nThy power throughout the universe displayed.\n\nThen sings my soul, my Saviour God, to Thee,\nHow great Thou art, how great Thou art!"
+  }
+]
